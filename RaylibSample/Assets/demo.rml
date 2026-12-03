@@ -1,0 +1,303 @@
+<rml>
+<head>
+    <title>RPG UI - RmlUiSharp + raylib-cs</title>
+    <style>
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            font-size: 14px;
+            color: #eeeeee;
+        }
+
+        /* --- Global Window Style --- */
+        .window {
+            position: absolute;
+            background-color: #2b2b2bee;
+            border: 2px #555555ff;
+            border-radius: 4px;
+            padding: 10px;
+        }
+
+        .window-title {
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 1px #555555ff;
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+            color: #dcb360ff;
+        }
+
+        /* --- Player Frame (Top Left) --- */
+        #player-frame {
+            top: 20px;
+            left: 20px;
+            width: 250px;
+            display: flex;
+            flex-direction: row;
+        }
+
+        #portrait {
+            width: 64px;
+            height: 64px;
+            background-color: #444444;
+            border: 2px #dcb360ff;
+            margin-right: 10px;
+            text-align: center;
+            line-height: 64px;
+            font-size: 10px;
+            color: #aaa;
+        }
+
+        #stats {
+            width: 172px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .stat-bar-bg {
+            width: 100%;
+            height: 16px;
+            background-color: #333333;
+            border: 1px #111111;
+            margin-bottom: 4px;
+            position: relative;
+        }
+
+        .stat-bar-fill {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .hp-fill { background-color: #cc3333; width: 80%; }
+        .mp-fill { background-color: #3333cc; width: 60%; }
+        .exp-fill { background-color: #ccaa33; width: 45%; }
+
+        .stat-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            line-height: 16px;
+            font-size: 11px;
+        }
+
+        /* --- Inventory Window (Right Side) --- */
+        #inventory {
+            top: 20px;
+            right: 20px;
+            width: 280px;
+        }
+
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .slot {
+            width: 48px;
+            height: 48px;
+            background-color: #444444;
+            border: 1px #777777;
+            text-align: center;
+            line-height: 48px;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .slot:hover {
+            background-color: #666666;
+            border-color: #aaaaaa;
+        }
+
+        .slot.has-item {
+            background-color: #554433;
+            border-color: #dcb360;
+        }
+
+        /* --- Chat / Combat Log (Bottom Left) --- */
+        #chat-log {
+            bottom: 100px;
+            left: 20px;
+            width: 400px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #chat-messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            background-color: #111111bb;
+            border: 1px #444;
+            padding: 4px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        #chat-messages div { display: block; }
+
+        .sys-msg { color: #ffffaa; }
+        .dmg-msg { color: #ff5555; }
+        .heal-msg { color: #55ff55; }
+
+        #chat-input-container {
+            display: flex;
+        }
+
+        #chat-input {
+            flex-grow: 1;
+            background-color: #222;
+            color: #eee;
+            border: 1px #555;
+            padding: 4px;
+        }
+
+        #chat-send {
+            margin-left: 4px;
+            background-color: #4a90d9;
+            color: white;
+            border: 1px #225588;
+            padding: 4px 12px;
+            cursor: pointer;
+        }
+
+        /* --- Action Bar (Bottom Center) --- */
+        #action-bar {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            width: 342px;
+            margin-left: -181px;
+            display: flex;
+            gap: 6px;
+            padding: 8px;
+            background-color: #222222ee;
+            border: 2px #555555ff;
+            border-radius: 8px;
+        }
+
+        .action-slot {
+            width: 48px;
+            height: 48px;
+            background-color: #333333;
+            border: 2px #777777;
+            border-radius: 4px;
+            text-align: center;
+            line-height: 48px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .action-slot:hover {
+            background-color: #555555;
+            border-color: #ffffff;
+        }
+
+        .action-key {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            font-size: 10px;
+            color: #aaaaaa;
+            line-height: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Player Frame -->
+    <div id="player-frame" class="window">
+        <div id="portrait">Icon</div>
+        <div id="stats">
+            <div class="stat-bar-bg">
+                <div class="stat-bar-fill hp-fill"></div>
+                <div class="stat-text">HP 800/1000</div>
+            </div>
+            <div class="stat-bar-bg">
+                <div class="stat-bar-fill mp-fill"></div>
+                <div class="stat-text">MP 300/500</div>
+            </div>
+            <div class="stat-bar-bg" style="height: 6px; margin-bottom: 0;">
+                <div class="stat-bar-fill exp-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inventory Window -->
+    <div id="inventory" class="window">
+        <div class="window-title">Inventory</div>
+        <div class="grid">
+            <div class="slot has-item">Sword</div>
+            <div class="slot has-item">Potion</div>
+            <div class="slot has-item">Shield</div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+        </div>
+    </div>
+
+    <!-- Chat / Combat Log -->
+    <div id="chat-log" class="window">
+        <div class="window-title">Log</div>
+        <div id="chat-messages">
+            <div class="sys-msg">Welcome to RmlUiSharp!</div>
+            <div>You look around...</div>
+            <div class="dmg-msg">Goblin hits you for 45 damage!</div>
+            <div class="heal-msg">You drink a potion and recover 150 HP.</div>
+        </div>
+        <div id="chat-input-container">
+            <input type="text" id="chat-input" value="Say something..." />
+            <button id="chat-send">Send</button>
+        </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div id="action-bar">
+        <div class="action-slot" id="action-1">
+            <span class="action-key">1</span>Atk
+        </div>
+        <div class="action-slot" id="action-2">
+            <span class="action-key">2</span>Def
+        </div>
+        <div class="action-slot" id="action-3">
+            <span class="action-key">3</span>Heal
+        </div>
+        <div class="action-slot" id="action-4">
+            <span class="action-key">4</span>Fire
+        </div>
+        <div class="action-slot" id="action-5">
+            <span class="action-key">5</span>Ice
+        </div>
+        <div class="action-slot" id="action-6">
+            <span class="action-key">6</span>Item
+        </div>
+    </div>
+
+</body>
+</rml>

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>RmlUiSharp.Samples.RaylibSample</RootNamespace>
+    <AssemblyName>RmlUiSharp.RaylibSample</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Raylib-cs" Version="6.1.1" />
+  </ItemGroup>
+
+  <!-- Pull in the RmlUiSharp managed sources directly (no separate class library project yet). -->
+  <ItemGroup>
+    <Compile Include="../../Managed/RmlUiNative.cs" Link="RmlUiSharp/RmlUiNative.cs" />
+    <Compile Include="../../Managed/Interop/*.cs" Link="RmlUiSharp/Interop/%(Filename)%(Extension)" />
+    <Compile Include="../../Managed/OO/**/*.cs" Exclude="../../Managed/OO/Examples/**/*.cs" Link="RmlUiSharp/OO/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Assets/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../Native/build/RmlUiWrapper.dll" Condition="Exists('../../Native/build/RmlUiWrapper.dll')" Link="RmlUiWrapper.dll" CopyToOutputDirectory="Always" />
+    <None Include="../../Native/build/libRmlUiWrapper.so" Condition="Exists('../../Native/build/libRmlUiWrapper.so')" Link="libRmlUiWrapper.so" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+
+</Project>
